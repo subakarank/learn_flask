@@ -29,7 +29,19 @@ def handle_create_form():
 
 @users_bp.get('/edit/<int:user_id>')
 def show_edit_form(user_id):
-   return render_template('edit.html')     
+   # user = None
+   # for u in users: 
+   #     if u['id'] == user_id:
+   #         user = u
+   #         break
+   user = next((u for u in users if u['id'] == user_id), None)
+   if not user:
+      return redirect(url_for('users.list_users')) 
+   return render_template('edit.html', user = user)  
+
+@users_bp.post('/edit/<int:user_id>')
+def handle_edit_form(user_id):  
+   pass 
 
 
 
